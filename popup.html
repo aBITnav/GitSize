@@ -1,17 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Git Size</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Git Size</title>
 </head>
 <body>
-    <p id="text">
-        Loading...
-        
-    </p>
-    <script src="script.js"></script>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="logo.png" alt="Git Size logo" class="logo" width="22" height="22">
+        <h1 class="title">Git Size</h1>
+      </div>
+      <div class="header-actions">
+        <button id="refresh-btn" class="icon-btn" type="button" title="Refresh from GitHub API" hidden>
+          ↻ Refresh
+        </button>
+        <button id="settings-btn" class="icon-btn" type="button" title="Configure GitHub Personal Access Token" aria-expanded="false">
+          <span id="token-dot" class="token-dot" hidden></span>
+          Token
+        </button>
+      </div>
+    </header>
+
+    <section id="settings-panel" class="settings-panel" hidden>
+      <p class="settings-help">
+        Optional GitHub Personal Access Token (stored locally via Chrome storage) for private repos and 5,000 req/hr rate limits.
+      </p>
+      <div class="token-row">
+        <input
+          id="token-input"
+          class="token-input"
+          type="password"
+          placeholder="ghp_... or github_pat_..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button id="save-token-btn" class="btn btn-primary" type="button">Save</button>
+        <button id="clear-token-btn" class="btn btn-ghost" type="button" hidden>Clear</button>
+      </div>
+      <p id="token-status" class="token-status" hidden></p>
+    </section>
+
+    <main id="content">
+      <div id="loading-view" class="state-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="state-text">Fetching repository size...</p>
+      </div>
+
+      <div id="status-view" class="state-box" hidden>
+        <p id="status-title" class="status-title"></p>
+        <p id="status-message" class="state-text"></p>
+        <div class="status-actions">
+          <button id="status-token-btn" class="btn btn-primary" type="button" hidden>Add GitHub Token</button>
+          <button id="retry-btn" class="btn btn-ghost" type="button" hidden>Retry</button>
+        </div>
+      </div>
+
+      <section id="repo-view" class="repo-view" hidden>
+        <div class="repo-header">
+          <span id="repo-name" class="repo-name"></span>
+          <span id="private-badge" class="badge badge-private" hidden>Private</span>
+        </div>
+
+        <div class="size-card">
+          <span class="size-label">Repository Size</span>
+          <div id="repo-size" class="size-value"></div>
+          <span id="repo-size-raw" class="size-raw"></span>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-pill">
+            <span class="meta-label">Language</span>
+            <span id="repo-language" class="meta-value"></span>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-label">Stars</span>
+            <span id="repo-stars" class="meta-value"></span>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-label">Branch</span>
+            <span id="repo-branch" class="meta-value"></span>
+          </div>
+        </div>
+
+        <div class="clone-section">
+          <div class="clone-header">
+            <span class="clone-label">Shallow Clone</span>
+            <button id="copy-btn" class="btn btn-copy" type="button">Copy</button>
+          </div>
+          <code id="clone-cmd" class="clone-cmd"></code>
+        </div>
+
+        <footer class="footer">
+          <span id="cache-info" class="cache-info"></span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
