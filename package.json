@@ -1,0 +1,13 @@
+{
+  "name": "gitsize",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome Extension (Manifest V3) to inspect GitHub repository size, metadata, and shallow-clone command.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
